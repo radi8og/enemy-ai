@@ -46,3 +46,15 @@ class Room:
             best = max(distance(p, self.enemy) for p in options)
             self.player = self.rng.choice(
                 [p for p in options if distance(p, self.enemy) == best])
+
+    #================ENEMY FIRST TURN===================
+    def step(self, action):
+        self.steps += 1
+        self.enemy = step_from(self.enemy, action)
+        caught = self.enemy == self.player
+        if not caught:
+            self.move_player()
+            caught = self.enemy == self.player
+        reward = 10.0 if caught else -0.1
+        timeout = self.steps >= MAX_STEPS
+        return self.state(), reward, caught, timeout
