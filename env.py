@@ -1,5 +1,14 @@
 import random
 
+"""
+env.py - Game rules for Learning Enemy AI.
+
+Defines the 10x10 room, the walls, player and enemy movement,
+and the rewards used for Q-learning.
+
+Author: Hrishi Mazumdar (radi8og)
+"""
+
 #================DESIGNING THE ROOM===================
 
 SIZE = 10
