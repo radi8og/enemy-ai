@@ -33,3 +33,16 @@ class Room:
 
     def state(self):
         return (self.enemy, self.player)
+
+    #================COMPUTER PLAYER===================
+    def move_player(self):
+        roll = self.rng.random()
+        if roll < 0.3:          # hesitates, so it can be caught
+            return
+        options = [step_from(self.player, a) for a in range(4)]
+        if roll < 0.5:          # random move
+            self.player = self.rng.choice(options)
+        else:                   # run away
+            best = max(distance(p, self.enemy) for p in options)
+            self.player = self.rng.choice(
+                [p for p in options if distance(p, self.enemy) == best])
