@@ -1,3 +1,12 @@
+"""
+agents.py - Enemy brains for Learning Enemy AI.
+
+Contains a random bot, a chaser bot, a breadth-first search
+pathfinder and a Q-learning agent that learns from rewards.
+
+Author: Hrishi Mazumdar (radi8og)
+"""
+
 import random
 from collections import deque
 

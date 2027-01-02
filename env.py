@@ -1,5 +1,3 @@
-import random
-
 """
 env.py - Game rules for Learning Enemy AI.
 
@@ -8,6 +6,8 @@ and the rewards used for Q-learning.
 
 Author: Hrishi Mazumdar (radi8og)
 """
+
+import random
 
 #================DESIGNING THE ROOM===================
 
