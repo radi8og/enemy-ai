@@ -44,6 +44,13 @@ class QAgent:
         v = self.values(state)
         best = max(v)
         return random.choice([a for a in range(4) if v[a] == best])
-    
+
+#================LEARNING SYSTEM===================
+
+    def learn(self, s, a, reward, s2, caught, alpha=0.1, gamma=0.95):
+        future = 0.0 if caught else gamma * max(self.values(s2))
+        v = self.values(s)
+        v[a] += alpha * (reward + future - v[a])
+
         
 
