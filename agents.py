@@ -28,3 +28,22 @@ def bfs_bot(state):
         for a in range(4):
             queue.append((step_from(pos, a), first))
     return random.randrange(4)
+
+#================LEARNER BOT'S MEMORY AND CHOICE===================
+
+class QAgent:
+    def __init__(self, table=None):
+        self.q = table if table is not None else {}
+
+    def values(self, state):
+        return self.q.setdefault(state, [0.0] * 4)
+
+    def act(self, state, epsilon=0.0):
+        if random.random() < epsilon:
+            return random.randrange(4)
+        v = self.values(state)
+        best = max(v)
+        return random.choice([a for a in range(4) if v[a] == best])
+    
+        
+
